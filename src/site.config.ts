@@ -41,3 +41,22 @@ export const pricing = {
 };
 
 export const showPrices = pricing.confirmed || DEMO_MODE;
+
+/**
+ * Highlights band (the scrolling green strip). Edit freely — keep each line short.
+ * Lines with `demoOnly: true` (prices) only show in demo mode until pricing is confirmed.
+ */
+export const highlights: { text: string; demoOnly?: boolean }[] = [
+  { text: "new theme every month" },
+  { text: "house-made syrups & muddled fruit" },
+  { text: "oat, 2% & coconut milk" },
+  { text: "strawberry, sweet cream & matcha cloud toppers" },
+  { text: "cereal killer drinks" },
+  { text: "hot girls drink matcha" },
+  { text: "12oz $6 · 16oz $7 · 20oz $8", demoOnly: true },
+  { text: "we cater events" },
+  { text: "1923 Prater Way, Sparks" },
+  { text: "build your own in the Mix Lab" },
+];
+
+export const visibleHighlights = highlights.filter((h) => !h.demoOnly || showPrices).map((h) => h.text);

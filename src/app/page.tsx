@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Checker, Flower, SpinBadge, Star } from "@/components/Decor";
 import Reel from "@/components/Reel";
 import MenuGallery from "@/components/MenuGallery";
+import HighlightsBand from "@/components/HighlightsBand";
 import { currentMenu } from "@/data/menu";
 import { site } from "@/site.config";
 
@@ -63,9 +64,9 @@ export default function Home() {
         </div>
       </section>
 
-      {/* TICKER */}
+      {/* HIGHLIGHTS + TICKER */}
+      <HighlightsBand />
       <div className="ticker" aria-hidden="true">
-        <Checker />
         <div className="ticker__track">
           {[0, 1].map((k) => (
             <div className="ticker__row" key={k}>

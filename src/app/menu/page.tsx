@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import MenuBoard from "@/components/MenuBoard";
-import { Checker, Flower, Star } from "@/components/Decor";
+import HighlightsBand from "@/components/HighlightsBand";
+import { Flower, Star } from "@/components/Decor";
 import { site } from "@/site.config";
 
 export const metadata: Metadata = {
@@ -27,8 +28,8 @@ export default function MenuPage() {
             .
           </p>
         </div>
-        <Checker />
       </section>
+      <HighlightsBand />
       <div className="container menu-wrap">
         <MenuBoard />
       </div>
