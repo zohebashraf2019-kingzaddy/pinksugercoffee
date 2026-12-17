@@ -1876,3 +1876,56 @@ main:focus {
 .reel__frame--sound {
   box-shadow: 6px 6px 0 var(--green), 0 0 0 4px var(--butter);
 }
+
+/* ============ Pink truck theme ============ */
+:root {
+  --blush: #fbd3e3; /* page background — the trailer's soft pink */
+  --blush-2: #f8c1d7;
+  --pink-deep: #f49ac0;
+}
+body {
+  background-color: var(--blush);
+  background-image: linear-gradient(rgba(251, 211, 227, 0.72), rgba(251, 211, 227, 0.72)),
+    url("/images/doodles.svg");
+  background-size: auto, 320px 320px;
+  background-position: 0 0, 0 0;
+}
+.site-header {
+  background: rgba(253, 229, 239, 0.95);
+}
+.nav-mobile {
+  background: #fde5ef;
+}
+.hero {
+  background: radial-gradient(60% 70% at 85% 40%, rgba(255, 255, 255, 0.55), transparent 70%),
+    radial-gradient(40% 50% at 10% 90%, rgba(247, 168, 200, 0.6), transparent 70%);
+}
+.ticker,
+.section--pink {
+  background-color: var(--pink-deep);
+}
+.section--pink {
+  background-image: linear-gradient(rgba(244, 154, 192, 0.7), rgba(244, 154, 192, 0.7)), url("/images/doodles.svg");
+  background-size: auto, 320px 320px;
+}
+.section--cream2 {
+  background: var(--blush-2);
+}
+.menu-hero {
+  background: linear-gradient(var(--pink), rgba(251, 211, 227, 0));
+}
+.eyebrow {
+  background: var(--cream);
+}
+.chip {
+  background: var(--cream);
+}
+.nav-desktop a:hover,
+.nav-desktop a[aria-current="page"] {
+  background: var(--pink);
+}
+.empty-state,
+.archive-banner,
+.mixlab__fine {
+  box-shadow: 4px 4px 0 var(--green);
+}
