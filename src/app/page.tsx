@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { Checker, Flower, SpinBadge, Star } from "@/components/Decor";
 import Reel from "@/components/Reel";
-import { currentMenu, pastSpecials } from "@/data/menu";
+import MenuGallery from "@/components/MenuGallery";
+import { currentMenu } from "@/data/menu";
 import { site } from "@/site.config";
 
 const pours = [
@@ -15,13 +16,6 @@ const tickerWords = currentMenu
   .flatMap((c) => c.items)
   .filter((i) => !i.needsConfirmation && i.description)
   .map((i) => i.name);
-
-const themes = [
-  { title: "Fall Selections", note: "Peach cobbler, apple and pumpkin" },
-  { title: "Dear Santa", note: "Eggnog, peppermint and gingerbread" },
-  { title: "Luke’s", note: "A diner-inspired drinks and food menu" },
-  { title: "Snoopy’s Friendsgiving", note: "Pie lattes and a kids menu" },
-];
 
 export default function Home() {
   return (
@@ -139,35 +133,44 @@ export default function Home() {
       </section>
 
       {/* THEMES */}
-      <section className="section" id="themes" aria-labelledby="themes-title">
-        <div className="container themes">
+      <section className="section section--butter" id="themes" aria-labelledby="themes-title">
+        <div className="container">
           <div className="section__head">
             <p className="eyebrow">A new menu every month</p>
             <h2 id="themes-title" className="display">
               The trailer changes its outfit.
             </h2>
             <p className="lede">
-              Once a month the truck gets a new theme and a new specials board. Instagram is where each one
-              drops first — the old ones live in the menu archive.
+              Here are some of the boards so far. Each new theme drops on Instagram first — tap a board to see
+              it bigger.
+            </p>
+          </div>
+          <MenuGallery />
+        </div>
+      </section>
+
+      {/* MIX LAB TEASER */}
+      <section className="section" aria-labelledby="mix-title">
+        <div className="container mix-teaser">
+          <div>
+            <p className="eyebrow">New · Mix Lab</p>
+            <h2 id="mix-title" className="display">
+              Pick, pour, <br />
+              or get surprised.
+            </h2>
+            <p className="lede">
+              Stack a base, two flavors, your milk, a cloud topper and cereal crunch — and watch the cup fill.
+              Can’t decide? Hit Surprise me.
             </p>
             <div className="hero__actions">
-              <a href={site.instagram} className="btn btn--pink" target="_blank" rel="noopener noreferrer">
-                Follow for the next theme<span className="sr-only"> (opens in a new tab)</span>
-              </a>
-              <Link href="/menu#past-specials" className="btn btn--ghost">
-                Browse past specials ({pastSpecials.length} boards)
+              <Link href="/mix" className="btn btn--pink btn--big">
+                ✦ Open the Mix Lab
               </Link>
             </div>
           </div>
-          <ol className="theme-cards">
-            {themes.map((t, i) => (
-              <li key={t.title} className={`theme-card theme-card--${i}`}>
-                <span className="theme-card__label">Past special</span>
-                <h3>{t.title}</h3>
-                <p>{t.note}</p>
-              </li>
-            ))}
-          </ol>
+          <Link href="/mix" className="mix-teaser__art" aria-label="Open the Mix Lab">
+            <img src="/images/snow-latte.webp" alt="" width={1050} height={1400} loading="lazy" />
+          </Link>
         </div>
       </section>
 
@@ -229,11 +232,14 @@ export default function Home() {
             <p className="eyebrow">We cater</p>
             <h2 className="display display--md">Pink Sugar at your event</h2>
             <p>
-              You may have spotted us at the Rib Cook-Off or the Great Reno Balloon Race. To ask about your
-              party, shower or work event, give us a call.
+              You may have spotted us at the Rib Cook-Off or the Great Reno Balloon Race. Planning a party,
+              shower or work event? Send the details and the team will get back to you.
             </p>
             <div className="hero__actions">
-              <a href={site.cateringPhone.href} className="btn btn--green">
+              <Link href="/contact?type=event" className="btn btn--green">
+                Request an event
+              </Link>
+              <a href={site.cateringPhone.href} className="btn btn--ghost">
                 Call {site.cateringPhone.display}
               </a>
             </div>

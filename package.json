@@ -12,11 +12,13 @@
     "@fontsource/fredoka": "^5.3.1",
     "@fontsource/nunito": "^5.3.1",
     "next": "^15.5.31",
+    "nodemailer": "^10.6.7",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
+    "@types/nodemailer": "^8.0.2",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "typescript": "^5.9.3"

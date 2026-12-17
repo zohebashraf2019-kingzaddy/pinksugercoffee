@@ -8,9 +8,10 @@ import { site } from "@/site.config";
 const links = [
   { href: "/", label: "Home" },
   { href: "/menu", label: "Menu" },
-  { href: "/#themes", label: "Monthly themes" },
+  { href: "/mix", label: "Mix Lab" },
+  { href: "/#themes", label: "Themes" },
   { href: "/#visit", label: "Visit" },
-  { href: "/#catering", label: "Catering" },
+  { href: "/contact", label: "Events & Contact" },
 ];
 
 export default function Header() {
@@ -25,7 +26,7 @@ export default function Header() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
-  const isCurrent = (href: string) => (href === "/" || href === "/menu") && pathname === href;
+  const isCurrent = (href: string) => !href.includes("#") && pathname === href;
 
   return (
     <header className="site-header">

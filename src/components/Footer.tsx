@@ -30,7 +30,13 @@ export default function Footer() {
               <Link href="/menu#past-specials">Past specials</Link>
             </li>
             <li>
-              <a href={site.cateringPhone.href}>Catering: {site.cateringPhone.display}</a>
+              <Link href="/mix">Mix Lab</Link>
+            </li>
+            <li>
+              <Link href="/contact">Events &amp; contact</Link>
+            </li>
+            <li>
+              <a href={site.cateringPhone.href}>Call {site.cateringPhone.display}</a>
             </li>
           </ul>
         </div>
