@@ -1860,3 +1860,19 @@ main:focus {
     transition: none !important;
   }
 }
+
+/* Reel sound toggle */
+.reel__btn {
+  display: grid;
+  place-items: center;
+}
+.reel__btn--sound {
+  right: auto;
+  left: 10px;
+}
+.reel__btn--sound[aria-pressed="true"] {
+  background: var(--pink);
+}
+.reel__frame--sound {
+  box-shadow: 6px 6px 0 var(--green), 0 0 0 4px var(--butter);
+}
